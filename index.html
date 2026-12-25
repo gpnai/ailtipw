@@ -1,23 +1,803 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="4gwhawLYRVvx7eXaZ-FAymuvUw9jK_cRb-GuMqQ-IGg" />
+  <title>2027 무쏘보험료 계산 기준: 무쏘 EV 특약·할인·할증 정리</title>
+  <meta name="description" content="2027년 적용 무쏘보험료(무쏘 EV) 산정 기준, 전기·화물차 특약 할인, 가입경력 인정, 자차 자기부담금 20% 한도와 전기차 화재안심보험 연동 기준을 실전 시뮬레이션으로 정리했습니다." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="date" content="2026-12-25" data-auto-date="latest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="2027 무쏘보험료 계산 기준: 무쏘 EV 특약·할인·할증 정리" />
+  <meta property="og:description" content="2027년 적용 무쏘보험료(무쏘 EV) 산정 기준, 전기·화물차 특약 할인, 가입경력 인정, 자차 자기부담금 20% 한도와 전기차 화재안심보험 연동 기준을 실전 시뮬레이션으로 정리했습니다." />
+  <meta property="article:published_time" content="2026-12-25T00:00:00+09:00" />
+  <meta property="article:modified_time" content="2026-12-25T00:00:00+09:00" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+    header { margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      line-height: 1.32;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .meta-line {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .summary-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 24px;
+    }
+    .summary-box h2 {
+      font-size: 1rem;
+      margin: 0 0 6px;
+      border: 0;
+      padding: 0;
+    }
+    .summary-box p { margin: 0; font-size: 15px; }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 32px;
+    }
+    nav.toc h2 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+      border: 0;
+      padding: 0;
+    }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section { margin-bottom: 40px; }
+    h2 {
+      font-size: 1.38rem;
+      line-height: 1.38;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.42;
+      margin: 24px 0 10px;
+      color: #1e293b;
+    }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 14.5px;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    dl.rule-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    dl.rule-list dt {
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 12px;
+    }
+    dl.rule-list dt:first-child { margin-top: 0; }
+    dl.rule-list dd {
+      margin: 4px 0 0 0;
+      color: var(--muted);
+    }
+    .sim-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 22px;
+      background: #ffffff;
+    }
+    .sim-card h3 { margin-top: 0; }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      margin: 16px 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-item h3 { margin-top: 0; color: var(--accent); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 2px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .container { padding: 18px 14px 40px; }
+      body { font-size: 15.5px; }
+      th, td { padding: 9px 10px; font-size: 13.5px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "#webpage",
+        "name": "2027 무쏘보험료 계산 기준: 무쏘 EV 특약·할인·할증 정리",
+        "description": "2027년 적용 무쏘보험료(무쏘 EV) 산정 기준, 전기·화물차 특약 할인, 가입경력 인정, 자차 자기부담금 20% 한도와 전기차 화재안심보험 연동 기준을 실전 시뮬레이션으로 정리했습니다.",
+        "inLanguage": "ko-KR",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "mainEntity": {
+          "@id": "#article"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "#article",
+        "headline": "2027년 무쏘보험료 산정 기준과 무쏘 EV 전기·화물차 특약 총정리",
+        "description": "2027년 적용 무쏘보험료(무쏘 EV) 산정 기준, 전기·화물차 특약 할인, 가입경력 인정, 자차 자기부담금 20% 한도와 전기차 화재안심보험 연동 기준을 실전 시뮬레이션으로 정리했습니다.",
+        "inLanguage": "ko-KR",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "mainEntityOfPage": {
+          "@id": "#webpage"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "무쏘 EV 보험료는 일반 승용 전기차와 화물차 중 어떤 기준으로 산정되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "무쏘 EV는 자동차등록증상 차종이 소형 화물차(4종 화물)로 분류되므로, 자동차보험 가입 시 개인소유 화물차 기본요율에 전기차 전용 특약과 차량기준가액이 함께 반영됩니다. 따라서 동일 가격대의 일반 승용 전기차와 기본요율 및 일부 특약(마일리지 할인 구간, 일부 커넥티드 특약 등)의 적용 가능 여부가 다르게 산정될 수 있으며, 과거 구형 쌍용 무쏘 SUV나 내연기관 무쏘 픽업과도 차종·동력원 기준이 구분됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "무쏘 EV 구매 시 정부와 지자체 전기차 보조금을 빼면 자차 차량가액도 낮아지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요, 자기차량손해 담보의 기준이 되는 차량가액은 보조금을 차감한 실구매가가 아니라 보험개발원이 분기별로 고시하는 차량기준가액표와 제작사 출고가격을 바탕으로 산정됩니다. 보조금을 받아 3천만 원대에 실구매했더라도 자차 보험가액은 출고가 수준인 4천만~5천만 원대 기준으로 잡히며, 세부 트림(SE·MX·블랙엣지)과 4WD·데크 옵션 장착 여부에 따라 보험개발원 차량기준가액 조회 결과가 달라집니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "무쏘 EV를 부모님이나 배우자와 공동명의로 등록하면 지분율이 높을수록 보험료가 싸지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요, 자동차등록원부상 공동명의 지분율(예: 99:1) 자체는 무쏘보험료를 직접 낮추지 않으며, 보험증권상 기명피보험자 1인으로 지정된 사람의 연령·운전경력·할인할증등급이 전체 보험료 기준이 됩니다. 보험료 절감을 위해서는 무사고 경력이 풍부하고 연령 조건이 유리한 가족을 기명피보험자로 지정하고, 실제 함께 운전하는 배우자나 자녀는 운전자 범위에 포함시킨 뒤 가입경력 인정대상자(계약당 최대 2명)로 별도 등록해야 추후 본인 명의 가입 시 최대 3년의 경력을 인정받을 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2026년 7월 시행된 전기차 화재안심보험 때문에 대물배상 한도를 낮춰도 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요, 전기자동차 화재안심보험은 주차 또는 충전 중 발생한 화재로 인한 제3자 대물 피해만 사고당 최대 150억 원까지 보완하므로, 주행 중 교통사고 대비를 위해 개인 자동차보험 대물배상 한도는 5억~10억 원 이상으로 유지해야 합니다. 또한 주차·충전 중 화재 사고라도 기존 개인 자동차보험의 대물배상과 제조물책임보험 등이 먼저 적용된 뒤 초과 손해를 화재안심보험이 보전하는 구조이며, 무쏘 EV처럼 참여 제조사(KG모빌리티)가 판매하고 최초 등록 후 만 10년 이내인 차량은 차주 추가 부담금 없이 자동 적용됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "무쏘 EV 배터리 파손 시 일반 자차보험만 있으면 새 배터리 값을 전액 보상받나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요, 일반 자기차량손해 담보만으로는 사고로 구동용 배터리를 신품으로 교체할 때 기존 배터리의 사용 기간만큼 감가상각 금액이 공제되어 차주 본인 부담이 발생할 수 있습니다. 고전압 배터리(80.6kWh LFP 등) 교체 시 감가상각 공제 없이 신품 기준으로 보상받으려면 보험 가입 시 전기차 배터리 신품가액(신가) 보상 특약을 별도로 추가해야 하며, 차량 연식 10년 이하 등 보험사별 가입 제한 조건과 제조사 보증(성능 저하 제외) 구분을 확인해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "자차 수리비 자기부담금 20%와 물적사고 할증기준금액 200만 원은 어떻게 작동하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "물적사고 할증기준금액을 200만 원으로 선택하고 자기부담금 20% 조건에 가입하면, 자차 수리 시 손해액의 20%를 부담하되 최저 20만 원에서 최고 50만 원 범위로 자기부담금이 결정됩니다. 예를 들어 수리비가 60만 원이면 20%인 12만 원이 아니라 최저 한도 20만 원을 내야 하고, 수리비가 400만 원이면 20%인 80만 원 대신 최고 한도 50만 원만 부담합니다. 다만 사고 처리 총액(대물+자차)이 200만 원 이하라 할인할증등급이 내려가지 않더라도, 사고건수별 특성요율과 무사고 할인 배제로 갱신 시 보험료가 오를 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "무쏘 EV 운전자 범위를 당일 급하게 변경하면 바로 보상 효력이 생기나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요, 일반적인 담보·운전자 범위·특약 중도 변경 및 기존 임시운전자(단기운전자확대) 특약은 신청 다음 날 00시부터 보장 효력이 발생하므로 당일 운전 중 사고는 보상받지 못할 수 있습니다. 다만 일부 손해보험사가 운영하는 차량 사진 촬영 기반 실시간 임시운전자 특약이나 타인 차량 운전자가 직접 가입하는 원데이자동차보험(화물차 가입 제한 여부 별도 확인 필요)은 보험료 결제 즉시 효력이 개시되므로 가입 전 약관상 효력 발생 시각과 차종 제한을 반드시 확인해야 합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">2027년 적용 제도 반영 · 전기차·픽업트럭 자동차보험 가이드</span>
+      <h1>2027년 무쏘보험료 산정 기준과 무쏘 EV 전기·화물차 특약 총정리</h1>
+      <p class="meta-line">
+        작성·제도 확인 기준일: <time datetime="2026-12-25" data-auto-date="latest">2026년 12월 25일</time> · 적용 대상: 2027년도 자동차보험 신규·갱신 계약
+      </p>
+      <section class="summary-box" aria-label="핵심 요약">
+        <h2>핵심 결론 요약</h2>
+        <p>
+          KGM의 순수 전기 픽업트럭인 <strong>무쏘 EV</strong>의 보험료는 자동차등록증상 차종이 <strong>소형 화물차(4종 화물)</strong>이면서 동력원이 <strong>전기차(80.6kWh LFP 배터리)</strong>인 이중 구조 때문에 일반 승용 전기차와 다른 요율·특약 적용을 받습니다. 자기차량손해 가액은 보조금을 뺀 실구매가가 아니라 출고가 기준 <strong>보험개발원 차량기준가액</strong>으로 산정되며, 마일리지·UBI·첨단안전장치 할인과 함께 <strong>배터리 신품가액 보상 특약</strong>을 확인해야 합니다. 또한 2026년 7월 시행된 <strong>전기자동차 화재안심보험</strong>과 9월 개정 <strong>자동차보험 표준약관</strong> 기준을 반영해 대물배상 한도와 자차 자기부담금을 설계해야 2027년 갱신 시 불필요한 비용과 분쟁을 막을 수 있습니다.
+        </p>
+      </section>
+    </header>
+
+    <nav class="toc" aria-label="문서 목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#classification">무쏘 차종 분류와 무쏘보험료 산정 원리</a></li>
+        <li><a href="#riders">무쏘 EV 주요 할인 특약 및 전기차 전용 특약 비교</a></li>
+        <li><a href="#practical-rules">실무 분쟁·예외 기준 및 2027년 적용 최신 제도 근거</a></li>
+        <li><a href="#simulations">조건 변경 전/후 실전 시뮬레이션 3선 (지수·손익 모델)</a></li>
+        <li><a href="#faq">무쏘보험료 자주 묻는 질문 (FAQ 7선)</a></li>
+      </ol>
     </nav>
+
     <main>
-      <h1>Home page</h1>
+      <article>
+        <section id="classification">
+          <h2>1. 무쏘 차종 분류와 무쏘보험료 산정 원리</h2>
+          <p>
+            <strong>무쏘보험료</strong>는 차량이 자동차등록증상 <strong>소형 화물차(무쏘 EV·내연기관 무쏘 픽업)</strong>인지, 과거 <strong>승용 SUV(구형 쌍용 무쏘)</strong>인지에 따라 기본보험료와 적용 특약이 완전히 달라집니다. 특히 전기 픽업인 무쏘 EV는 개인소유 화물차 기본요율에 운전자의 가입경력·할인할증등급·교통법규준수요율과 전기차 전용 특약이 결합되어 최종 보험료가 산출됩니다.
+          </p>
+          <p>
+            2025년 출시 이후 2027년형으로 이어지는 KGM 무쏘 EV(출고가 기준 4,800만~5,380만 원대 트림 구성)는 세법상 화물차로 분류되어 연간 자동차세 28,500원과 개별소비세 면제·부가세 환급(사업자) 혜택을 받지만, 자동차보험에서는 <strong>화물자동차 요율 체계</strong>와 <strong>전기차 수리비 구조</strong>를 동시에 고려해야 합니다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>표 1. 무쏘 라인업 및 등록 차종별 자동차보험 적용 기준 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분 항목</th>
+                  <th scope="col">무쏘 EV (전기 픽업)</th>
+                  <th scope="col">내연기관 무쏘 (픽업트럭)</th>
+                  <th scope="col">구형 쌍용 무쏘 (단종 SUV)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">자동차등록증 차종</th>
+                  <td>화물자동차 (4종 소형 화물)</td>
+                  <td>화물자동차 (4종 소형 화물)</td>
+                  <td>승용자동차 (SUV)</td>
+                </tr>
+                <tr>
+                  <th scope="row">적용 기본요율 체계</th>
+                  <td>개인소유 업무용·화물차 요율</td>
+                  <td>개인소유 업무용·화물차 요율</td>
+                  <td>개인용 승용차 요율</td>
+                </tr>
+                <tr>
+                  <th scope="row">자차 기준가액 핵심</th>
+                  <td>보조금 차감 전 출고가 기반 분기별 차량기준가액</td>
+                  <td>출고가 및 연식 감가 반영 차량기준가액</td>
+                  <td>단종 후 경과 연식 잔존가액 기준</td>
+                </tr>
+                <tr>
+                  <th scope="row">차량모델등급 적용</th>
+                  <td>화물차 구분 및 보험사별 요율 적용 (단, 승용 26등급제와 차이 확인 필요)</td>
+                  <td>화물차 구분 및 보험사별 요율 적용</td>
+                  <td>승용차 1~26등급 적용 (단종 10년 초과 시 최종등급 유지)</td>
+                </tr>
+                <tr>
+                  <th scope="row">필수 검토 전용 특약</th>
+                  <td>배터리 신품가액, 충전 중 위험, 긴급견인 거리 확대</td>
+                  <td>적재물 배상(영업용 시), 일반 자차·긴급출동</td>
+                  <td>노후 연식 자차 가입 실익 및 단독사고 보장 여부</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>연령·운전경력·무사고 등급에 따른 보험료 산정 구조</h3>
+          <p>
+            무쏘보험료를 결정하는 요율 산식은 크게 <strong>기본보험료 × 특약요율(연령·운전자범위) × 가입경력요율 × 우량할인·불량할증요율 × 사고건수별 특성요율 × 교통법규준수요율</strong>의 곱으로 계산됩니다. 운전자의 나이가 어리거나 보험가입경력이 짧을수록, 그리고 최근 3년 이내 사고 이력이 있을수록 무쏘 EV의 차량가액이 높다는 점과 맞물려 보험료 상승 폭이 크게 나타납니다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>표 2. 무쏘보험료 핵심 요율 요소별 할인·할증 산정 원리 (2027년 적용 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">요율 항목</th>
+                  <th scope="col">구분 및 적용 구간</th>
+                  <th scope="col">할인·할증 작동 원리</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">보험가입경력요율</th>
+                  <td>1년 미만 / 1~2년 / 2~3년 / 3년 이상</td>
+                  <td>1년 미만 무경력자(100% 기준 또는 참조요율 할증) 대비 <strong>3년 이상 경력 인정 시 71.1% 수준</strong>까지 적용 요율 하락</td>
+                </tr>
+                <tr>
+                  <th scope="row">할인할증등급 (Z·F·P)</th>
+                  <td>1Z~29P (최초 가입 11Z 시작)</td>
+                  <td>직전 1년 무사고 시 1등급 상승(할인 확대), 사고 시 사고점수 1점당 1등급 하락 후 <strong>3년간 할증 유지</strong> (18년 이상 무사고 시 P 보호등급)</td>
+                </tr>
+                <tr>
+                  <th scope="row">사고건수별 특성요율</th>
+                  <td>직전 3년 무사고 vs 1건 이상 사고</td>
+                  <td>물적사고 할증기준금액 이하의 소액 사고라도 사고 건수가 발생하면 향후 3년간 무사고 할인 배제 및 별도 할증 반영</td>
+                </tr>
+                <tr>
+                  <th scope="row">운전자 연령·범위 한정</th>
+                  <td>만 21·24·26·30·35·43·48세 이상 / 1인·부부·가족·누구나</td>
+                  <td>최저 연령 운전자를 기준으로 요율 산정 (1인 한정 + 만 35세 이상 이상 설정 시 가장 유리, 범위 확대 시 인상)</td>
+                </tr>
+                <tr>
+                  <th scope="row">교통법규준수요율</th>
+                  <td>신호위반·속도위반·음주·약물·무면허 이력</td>
+                  <td>중대 법규 위반 시 최대 10~20% 이상 법규 할증 부과, 무위반 준수 시 할인 코드 적용</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            특히 2026년 11월 금융감독원과 보험개발원이 만 19~34세 청년 운전자의 가입 절차 안내를 개편하면서, <strong>부모 명의 자동차보험 종피보험자 경력(최대 3년)·군 운전병 복무·장기렌터카 임차인 경력·관공서/법인 운전직·해외 보험 가입 경력</strong>을 합산해 보험가입경력을 인정받으면 무쏘 EV 첫차 보험료 부담을 크게 낮출 수 있습니다.
+          </p>
+        </section>
+
+        <section id="riders">
+          <h2>2. 무쏘 EV 주요 할인 특약 및 전기차 전용 특약 비교</h2>
+          <p>
+            무쏘 EV는 일반 할인 특약(마일리지·UBI 안전운전·첨단안전장치·자녀할인)과 전기차 전용 보장 특약(배터리 신품가액·충전 중 위험·견인거리 확대)을 모두 점검해야 하며, <strong>화물차(4종 소형) 등록 차량이라는 이유로 보험사마다 일부 특약 적용 여부나 할인율 구간이 승용차와 다르게 운영될 수 있음</strong>에 주의해야 합니다.
+          </p>
+          <p>
+            실무에서는 광고에 표시된 '최대 할인율'만 보고 계약을 진행하기보다, 자신의 무쏘 EV 차대번호·등록증상 차종을 입력한 뒤 실제로 중복 적용되는 특약 조합을 확인해야 합니다. 예컨대 안전운전(UBI) 특약끼리는 중복 가입이 제한되며, 주행거리가 긴 레저·영업 겸용 차주는 마일리지 특약 구간 충족 여부를 우선 따져봐야 합니다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>표 3. 무쏘 EV 적용 가능 주요 할인 특약 및 전기차 전용 특약 비교 (2026~2027년 손해보험사 기준 범위)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">특약 구분</th>
+                  <th scope="col">세부 특약명</th>
+                  <th scope="col">적용 요건 및 확인 사항</th>
+                  <th scope="col">통상 할인율 / 보장 범위</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" rowspan="5">보험료 할인 특약</th>
+                  <td>마일리지 (주행거리)</td>
+                  <td>연간 주행거리 1,000~15,000km 이하 (계기판 사진 또는 커넥티드 전송, 화물차 구간 별도 확인)</td>
+                  <td>구간별 약 1% ~ 47% 내외 후할인(환급)</td>
+                </tr>
+                <tr>
+                  <td>UBI 안전운전</td>
+                  <td>티맵·카카오내비·네이버지도·커넥티드 최근 6개월 500km 이상 주행 및 70~81점 이상 (특약 간 중복 불가)</td>
+                  <td>점수·연령별 약 0.2% ~ 30%대 할인</td>
+                </tr>
+                <tr>
+                  <td>첨단안전장치 (ADAS)</td>
+                  <td>전방충돌방지보조(AEB)·차선이탈경고(LDW)·스마트크루즈 등 출고 장착 개수 기준 (화물차 적용 여부 확인)</td>
+                  <td>장치·연식별 약 0.1% ~ 24%대 (평균 1~13%대)</td>
+                </tr>
+                <tr>
+                  <td>자녀·다자녀 할인</td>
+                  <td>기명피보험자 본인 또는 배우자 임신(태아) 및 만 5~11세 이하 자녀 (1인·부부 한정 조건 등 확인)</td>
+                  <td>약 1.6% ~ 21%대 할인</td>
+                </tr>
+                <tr>
+                  <td>다이렉트 (인터넷) 가입</td>
+                  <td>설계사 오프라인 채널 대비 인터넷 직접 청약</td>
+                  <td>자사 오프라인 대비 평균 18% ~ 19%대 저렴</td>
+                </tr>
+                <tr>
+                  <th scope="row" rowspan="4">전기차 전용 특약</th>
+                  <td>전기차 배터리 신품가액(신가) 보상</td>
+                  <td>사고로 80.6kWh 구동용 배터리 파손·교체 시 감가상각 없이 신품 기준 보상 (연식 10년 이하 등 조건)</td>
+                  <td>소액 특약 보험료 추가 시 감가상각 차액 보전 (성능 저하 제외)</td>
+                </tr>
+                <tr>
+                  <td>전기차 충전 중 위험 보장</td>
+                  <td>충전 커넥터 연결·충전 중 감전, 화재, 폭발 사고로 인한 상해·차량 손해 (자기신체/자상/자차 연계)</td>
+                  <td>약관상 보장 범위 내 실손·정액 보상</td>
+                </tr>
+                <tr>
+                  <td>긴급출동·견인거리 확대</td>
+                  <td>고전압 배터리 방전 시 가까운 충전소까지 견인 또는 이동식 충전 지원 (기본 10km 초과 확장)</td>
+                  <td>특약에 따라 60km ~ 100km 이상 견인 보장</td>
+                </tr>
+                <tr>
+                  <td>초과수리비용 지원</td>
+                  <td>배터리·센서 등 고액 수리로 수리비가 차량가액을 초과할 때 전손 대신 수리·유지 지원</td>
+                  <td>차량가액의 120% ~ 130% 한도 내 보상</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notice">
+            <strong>화물차 분류 체크포인트:</strong> 무쏘 EV는 등록증상 화물차이므로 일부 손해보험사의 다이렉트 화면에서 '승용차 전용 특약(예: 일부 승용차요일제, 특정 커넥티드·자녀할인)'이 비활성화되거나 할인율이 승용차와 다르게 계산될 수 있습니다. 최종 결제 전 반드시 <strong>[직접 확인 필요: 각 손해보험사 다이렉트 개인소유 화물차 특약 적용 표]</strong>를 대조하세요.
+          </div>
+        </section>
+
+        <section id="practical-rules">
+          <h2>3. 실무 분쟁·예외 기준 및 2027년 적용 최신 제도 근거</h2>
+          <p>
+            무쏘 EV 보험 가입과 사고 보상 단계에서는 <strong>보조금 차감 전 차량기준가액, 공동명의 경력 등록 누락, 자차 자기부담금 20%와 할증 분기점, 중도 변경 효력 시점(00시 원칙)</strong>에서 가장 많은 실무 분쟁이 발생합니다. 2027년 계약을 준비할 때는 아래 네 가지 예외 기준과 최신 제도 근거를 정확히 구분해 두어야 합니다.
+          </p>
+
+          <h3>세부 트림·옵션과 보험개발원 차량기준가액 차이</h3>
+          <p>
+            자기차량손해 담보의 보상 한도인 차량가액은 소비자가 보조금을 받아 실제 결제한 금액(예: 3천만 원대)이 아니라, <strong>보험개발원이 분기마다 고시하는 자동차보험 차량기준가액표</strong>의 출고 기본가액과 선택 사양(SE·MX·블랙엣지 트림, AWD, 3D 어라운드 뷰, 선루프 등)을 반영해 산정됩니다. 출고 후 사후 장착한 데크 슬라이딩 커버·루프랙·커스터마이징 부품을 자차 보상에 포함하려면 가입 시 <strong>추가부속품 가액</strong>을 별도로 고지해야 분쟁을 피할 수 있습니다.
+          </p>
+          <p>
+            또한 보험개발원의 1~26등급 <strong>차량모델등급 제도</strong>는 전통적으로 개인용·업무용 승용차의 자기차량손해 손상성·수리성을 평가해 왔으며, 화물차로 분류되는 무쏘 EV의 세부 등급 및 분기별 기준가액은 <strong>[직접 확인 필요: 보험개발원 차량모델등급 및 차량기준가액 조회]</strong>를 통해 신차 출고 시점 기준으로 확인해야 합니다.
+          </p>
+
+          <h3>단독 명의와 공동명의의 운전경력 인정 기준 차이</h3>
+          <p>
+            자동차등록원부상 공동명의 지분을 99% 대 1%로 설정하더라도 지분 비율은 보험료를 결정하지 않으며, <strong>보험증권에 '기명피보험자'로 기재된 단 1명의 연령·사고이력·할인할증등급</strong>이 보험료 전체의 기준이 됩니다. 보험료를 낮추기 위해 무사고 경력이 긴 부모나 배우자를 기명피보험자로 두고 다른 공동명의자(자녀·배우자)를 운전자 범위에만 넣는 경우가 많으나, <strong>가입경력 인정대상자(종피보험자)로 별도 등록하지 않으면 추후 독립 가입 시 운전경력이 인정되지 않습니다.</strong>
+          </p>
+          <dl class="rule-list">
+            <dt>공동명의 시 경력 인정 실무 원칙</dt>
+            <dd>① 기명피보험자는 반드시 1명만 지정 가능 (공동명의자 중 요율이 가장 유리한 사람 지정).</dd>
+            <dd>② 나머지 운전자는 가족한정·부부한정·지정1인 등 운전자 범위에 포함된 상태에서 계약당 <strong>최대 2명까지 가입경력 인정대상자로 등록</strong>해야 최대 3년 경력 승계 가능 (과거 미등록 만료 계약도 사후 신청 가능).</dd>
+            <dd>③ 등록 기간 중 전체 피보험자가 무사고인 경우에만 가입경력 외에 <strong>무사고 경력(등급 할인)</strong>까지 함께 인정됨.</dd>
+          </dl>
+
+          <h3>자차 자기부담금 20% 구조와 대차료·수리 할증 분기점</h3>
+          <p>
+            자기차량손해(자차) 처리 시 계약자가 직접 내는 자기부담금은 손해액의 20%(또는 30% 선택) 정률제로 계산되며, 물적사고 할증기준금액 200만 원 선택 기준 <strong>최저 20만 원에서 최고 50만 원</strong>까지만 부담합니다(차량 전손 시에는 자기부담금 미공제). 반면 고전압 배터리나 전방 센서·충전구 모듈이 손상된 전기차·전기 픽업은 부품 수급 기간이 길어 수리비와 대차료가 커질 수 있으므로, 물적사고 할증기준금액(50만/100만/150만/200만 원)은 <strong>200만 원</strong>으로 설정해 등급 하락 위험을 낮추는 것이 유리합니다.
+          </p>
+          <p>
+            다만 대인·대물·자차 지급액이 200만 원 이하라 우량할인·불량할증등급이 내려가지 않더라도, <strong>사고건수별 특성요율과 최근 3년 무사고 할인 배제</strong>로 인해 갱신 보험료가 인상될 수 있으므로 소액 스크래치·단독 수리는 자차 자기부담금(최저 20만 원)과 향후 3년간 인상 예상분을 비교해 현금 처리 여부를 결정해야 합니다.
+          </p>
+
+          <h3>중도 계약 변경과 임시운전자 특약의 효력 발생 시점</h3>
+          <p>
+            보험기간 중 운전자 범위 확대, 연령 조건 하향, 담보 추가 등 일반적인 계약 변경과 기존 <strong>임시운전자(단기운전자확대) 특약은 신청 당일이 아닌 다음 날 00시(자정)부터 효력이 발생</strong>합니다. 따라서 타인에게 무쏘 EV 운전대를 맡기려면 최소 하루 전까지 특약을 결제해야 합니다. 일부 보험사는 차량 전면·후면·좌우 측면 사진 4매를 제출하는 <strong>실시간 임시운전자 특약</strong>을 통해 납입 즉시 보장을 개시하며, 운전자가 직접 가입하는 <strong>원데이자동차보험</strong>은 즉시 효력이 발생하지만 화물차(픽업) 가입 가능 여부가 상품마다 다르므로 약관을 사전 확인해야 합니다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>표 4. 2027년 무쏘 EV 자동차보험에 적용되는 최신 법령·공적 제도 근거 요약</caption>
+              <thead>
+                <tr>
+                  <th scope="col">관련 법령·제도명 (소관 기관)</th>
+                  <th scope="col">시행·개정 시점</th>
+                  <th scope="col">핵심 내용 및 무쏘 EV 차주 영향</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">전기자동차 화재안심보험<br />(기후에너지환경부)</th>
+                  <td>2026년 7월 1일 시행<br />(2026~2028년 운영)</td>
+                  <td>참여 제조사(KG모빌리티 등) 판매·등록 <strong>만 10년 이내</strong> 전기차의 주차·충전 중 화재로 인한 제3자 대물 피해 <strong>사고당 최대 150억 원·연간 450억 원</strong> 선제 보상 (등록 1년 이내 신차 무과실책임주의, 차주 부담 0원, 기존 대물배상 우선 적용 후 보완)</td>
+                </tr>
+                <tr>
+                  <th scope="row">자동차손해배상 보장법 시행령<br />(국토교통부)</th>
+                  <td>2026년 9월 10일 시행</td>
+                  <td>대인배상Ⅰ·대물배상 2천만 원 의무가입 근거. 상해등급 12~14급 <strong>경상환자 8주 초과 치료 시</strong> 사고일 7주 이내 서류 제출 및 자동차손해배상진흥원 전문의료인 심사 필수</td>
+                </tr>
+                <tr>
+                  <th scope="row">자동차보험 표준약관<br />(금융감독원)</th>
+                  <td>2026년 9월 10일 개정<br />(10월 25일 이후 책임개시 순차)</td>
+                  <td>근거 없는 관행적 합의금 성격의 <strong>향후치료비를 상해등급 1~11급 중상환자로 한정</strong>(경상환자 원칙적 제외)하여 불필요한 보험료 인상 요인 억제</td>
+                </tr>
+                <tr>
+                  <th scope="row">청년 운전경력·특약 안내 개편<br />(금융감독원·보험개발원)</th>
+                  <td>2026년 11월 시행</td>
+                  <td>만 19~34세 가입 시 종피보험자 경력, 군 운전병, 장기렌터카 경력 인정 및 할인특약 안내 팝업·표준 설명 의무화</td>
+                </tr>
+                <tr>
+                  <th scope="row">차량모델등급·차량기준가액<br />(보험개발원)</th>
+                  <td>매년 1월·분기별 갱신</td>
+                  <td>차량 손상성·수리성 평가(승용 26등급) 및 분기별 차량기준가액표 고시로 자차 보험가액 결정</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="simulations">
+          <h2>4. 조건 변경 전/후 실전 시뮬레이션 3선 (지수·손익 모델)</h2>
+          <p>
+            개별 운전자의 나이·거주지·보험사별 요율·세부 트림에 따라 실제 원 단위 금액은 달라지므로, 아래 시뮬레이션은 확인된 공식 요율 변동 폭과 법정·약관 기준에 기반한 <strong>기준 보험료 지수(100.0) 상대 비교 모델</strong> 및 <strong>실제 손해액 분기 계산</strong>으로 구성했습니다. 실제 가입 견적은 <strong>[직접 확인 필요: 손해보험협회 보험다모아 또는 각 손해보험사 다이렉트 공식 산출]</strong>에서 최종 확인해야 합니다.
+          </p>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 1. 첫차 기준 — 부모님 차량 가입경력 인정제도 등록 전 vs 후</h3>
+            <p>
+              <strong>전제 조건:</strong> 만 28세 운전자가 본인 명의 첫차로 무쏘 EV(개인소유 화물, 만 26세 이상·1인 한정, 자차 포함)에 신규 가입하는 상황입니다. 부모님 차량 자동차보험에 3년간 운전자 범위에 포함되어 무사고로 운전했으나, 종피보험자(가입경력인정자) 등록 여부에 따라 초기 보험료 지수가 크게 달라집니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>표 5. 시뮬레이션 1: 가입경력 인정제도 등록 전/후 첫차 보험료 지수 비교 (기준 지수 100.0)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">비교 항목</th>
+                    <th scope="col">등록 전 (무경력 신규 가입)</th>
+                    <th scope="col">등록 후 (3년 경력 + 무사고 인정)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">적용 가입경력요율</th>
+                    <td>1년 미만 (100.0% 기준 구간)</td>
+                    <td>3년 이상 (약 71.1% 수준 구간)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">무사고·등급 반영</th>
+                    <td>신규 11Z 적용, 무사고 경력 미인정</td>
+                    <td>인정 기간 전체 피보험자 무사고 시 무사고 경력 동시 반영</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">보험료 지수 변화</th>
+                    <td><strong>100.0</strong> (최초 가입 할증 부담)</td>
+                    <td><strong>약 54.0 ~ 71.1</strong> (경력만 인정 시 약 29%↓, 무사고 동시 인정 시 금감원 사례 기준 최대 약 46%↓ 구조)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">실무 조치 포인트</th>
+                    <td>과납 상태 방치 위험</td>
+                    <td>이미 결제했더라도 과거 증권 확인 후 경력 소급 등록·차액 환급 신청 가능</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 2. 대물배상 한도 — 2억 원 vs 10억 원 설정 비용 및 사고·화재 방어 비교</h3>
+            <p>
+              <strong>전제 조건:</strong> 무쏘 EV(차량가액 4,850만 원대 트림 기준)를 운행하면서 대물배상 한도를 최소 권장 수준인 2억 원으로 둘 때와 10억 원으로 상향할 때의 비용 지수 및 대형 사고·화재 발생 시 배상 방어 한도를 비교했습니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>표 6. 시뮬레이션 2: 대물배상 2억 원 vs 10억 원 설정 시 비용·보장 한도 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">비교 항목</th>
+                    <th scope="col">대물배상 2억 원 한도</th>
+                    <th scope="col">대물배상 10억 원 한도</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">전체 보험료 지수</th>
+                    <td><strong>100.0</strong> (기본 기준)</td>
+                    <td><strong>약 101.0 ~ 103.0</strong> (추가 비용 부담 극히 미미)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">주행 중 고가 수입차·다중 추돌 (예: 총 손해 4.5억 원)</th>
+                    <td>2억 원 초과분 <strong>2.5억 원 차주 개인 배상</strong></td>
+                    <td>한도 내 <strong>전액 보험 처리</strong> (차주 추가 부담 0원)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">주차·충전 중 전기차 화재 (예: 지하주차장 피해 30억 원)</th>
+                    <td>개인 대물 2억 원 우선 소진 후, 참여 제조사·10년 이내 요건 충족 시 <strong>화재안심보험으로 초과분(최대 150억) 보완</strong></td>
+                    <td>개인 대물 10억 원 우선 소진 후, 화재안심보험으로 초과분 보완 (단, 등록 10년 초과·면책 사유 시 10억 방어선이 결정적)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">권장 선택 결론</th>
+                    <td>주행 중 대형 대물사고 시 파산 리스크 존재</td>
+                    <td><strong>적은 지수 상승으로 주행·노후화 리스크까지 방어 가능</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 3. 할인 특약 조합 적용 &amp; 자차 자기부담금(20%)·물적할증(200만 원) 분기점</h3>
+            <p>
+              <strong>전제 조건:</strong> 무쏘 EV 1인·만 35세 이상 운전자가 ① 특약 미적용 상태 대비 <strong>마일리지(연 5,000~7,000km 이하) + UBI 안전운전(기준점수 충족) + 첨단안전장치(ADAS)</strong>를 조합한 할인 효과와, ② 물적사고 할증기준금액 200만 원·자기부담금 20%(최저 20만~최고 50만 원) 조건에서 단독 자차 손해 발생 시 손익 분기점을 비교했습니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>표 7. 시뮬레이션 3-A: 주요 할인 특약 적용 전/후 체감 보험료 지수 모델</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">특약 조합 단계</th>
+                    <th scope="col">적용 조건</th>
+                    <th scope="col">상대 보험료 지수 (기준 100.0)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">할인 특약 미적용</th>
+                    <td>기본 담보만 가입 (다이렉트·특약 제외)</td>
+                    <td><strong>100.0</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">1단계: 다이렉트 + ADAS</th>
+                    <td>인터넷 가입 + 전방충돌방지·차선이탈경고 반영</td>
+                    <td><strong>약 76.0 ~ 82.0</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2단계: + UBI 안전운전</th>
+                    <td>내비·커넥티드 점수 70~81점 이상 추가 (개인소유 화물 적용 시)</td>
+                    <td><strong>약 60.0 ~ 72.0</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3단계: + 마일리지 환급</th>
+                    <td>만기 주행거리 5,000~7,000km 이하 정산 환급 반영</td>
+                    <td><strong>약 40.0 ~ 55.0</strong> (체감 실부담 절반 내외 가능)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <caption>표 7. 시뮬레이션 3-B: 자차 수리비 구간별 자기부담금(20%, 20만~50만 원) 및 할증 분기점</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">단독 자차 수리비</th>
+                    <th scope="col">이론상 20%</th>
+                    <th scope="col">실제 자기부담금</th>
+                    <th scope="col">보험사 지급액</th>
+                    <th scope="col">할증 여부 및 실무 판단 (기준 200만 원)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">60만 원 (경미 파손)</th>
+                    <td>12만 원</td>
+                    <td><strong>20만 원 (최저 한도)</strong></td>
+                    <td>40만 원</td>
+                    <td>등급 유지되나 <strong>사고건수요율 3년 인상</strong> 고려 시 현금 처리 유리 가능</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">180만 원 (범퍼·센서)</th>
+                    <td>36만 원</td>
+                    <td><strong>36만 원</strong></td>
+                    <td>144만 원</td>
+                    <td>물적할증 200만 원 이하로 등급 유지 (무사고 할인 배제 감안해 자차 처리 비교)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">350만 원 (하부·배터리 주변)</th>
+                    <td>70만 원</td>
+                    <td><strong>50만 원 (최고 한도)</strong></td>
+                    <td>300만 원</td>
+                    <td>200만 원 초과로 등급 1점 하락(3년 할증)되나 실익 크므로 <strong>자차 처리 필수</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2>5. 무쏘보험료 자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-item">
+            <h3>무쏘 EV 보험료는 일반 승용 전기차와 화물차 중 어떤 기준으로 산정되나요?</h3>
+            <p>무쏘 EV는 자동차등록증상 차종이 소형 화물차(4종 화물)로 분류되므로, 자동차보험 가입 시 개인소유 화물차 기본요율에 전기차 전용 특약과 차량기준가액이 함께 반영됩니다. 따라서 동일 가격대의 일반 승용 전기차와 기본요율 및 일부 특약(마일리지 할인 구간, 일부 커넥티드 특약 등)의 적용 가능 여부가 다르게 산정될 수 있으며, 과거 구형 쌍용 무쏘 SUV나 내연기관 무쏘 픽업과도 차종·동력원 기준이 구분됩니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>무쏘 EV 구매 시 정부와 지자체 전기차 보조금을 빼면 자차 차량가액도 낮아지나요?</h3>
+            <p>아니요, 자기차량손해 담보의 기준이 되는 차량가액은 보조금을 차감한 실구매가가 아니라 보험개발원이 분기별로 고시하는 차량기준가액표와 제작사 출고가격을 바탕으로 산정됩니다. 보조금을 받아 3천만 원대에 실구매했더라도 자차 보험가액은 출고가 수준인 4천만~5천만 원대 기준으로 잡히며, 세부 트림(SE·MX·블랙엣지)과 4WD·데크 옵션 장착 여부에 따라 보험개발원 차량기준가액 조회 결과가 달라집니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>무쏘 EV를 부모님이나 배우자와 공동명의로 등록하면 지분율이 높을수록 보험료가 싸지나요?</h3>
+            <p>아니요, 자동차등록원부상 공동명의 지분율(예: 99:1) 자체는 무쏘보험료를 직접 낮추지 않으며, 보험증권상 기명피보험자 1인으로 지정된 사람의 연령·운전경력·할인할증등급이 전체 보험료 기준이 됩니다. 보험료 절감을 위해서는 무사고 경력이 풍부하고 연령 조건이 유리한 가족을 기명피보험자로 지정하고, 실제 함께 운전하는 배우자나 자녀는 운전자 범위에 포함시킨 뒤 가입경력 인정대상자(계약당 최대 2명)로 별도 등록해야 추후 본인 명의 가입 시 최대 3년의 경력을 인정받을 수 있습니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>2026년 7월 시행된 전기차 화재안심보험 때문에 대물배상 한도를 낮춰도 되나요?</h3>
+            <p>아니요, 전기자동차 화재안심보험은 주차 또는 충전 중 발생한 화재로 인한 제3자 대물 피해만 사고당 최대 150억 원까지 보완하므로, 주행 중 교통사고 대비를 위해 개인 자동차보험 대물배상 한도는 5억~10억 원 이상으로 유지해야 합니다. 또한 주차·충전 중 화재 사고라도 기존 개인 자동차보험의 대물배상과 제조물책임보험 등이 먼저 적용된 뒤 초과 손해를 화재안심보험이 보전하는 구조이며, 무쏘 EV처럼 참여 제조사(KG모빌리티)가 판매하고 최초 등록 후 만 10년 이내인 차량은 차주 추가 부담금 없이 자동 적용됩니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>무쏘 EV 배터리 파손 시 일반 자차보험만 있으면 새 배터리 값을 전액 보상받나요?</h3>
+            <p>아니요, 일반 자기차량손해 담보만으로는 사고로 구동용 배터리를 신품으로 교체할 때 기존 배터리의 사용 기간만큼 감가상각 금액이 공제되어 차주 본인 부담이 발생할 수 있습니다. 고전압 배터리(80.6kWh LFP 등) 교체 시 감가상각 공제 없이 신품 기준으로 보상받으려면 보험 가입 시 전기차 배터리 신품가액(신가) 보상 특약을 별도로 추가해야 하며, 차량 연식 10년 이하 등 보험사별 가입 제한 조건과 제조사 보증(성능 저하 제외) 구분을 확인해야 합니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>자차 수리비 자기부담금 20%와 물적사고 할증기준금액 200만 원은 어떻게 작동하나요?</h3>
+            <p>물적사고 할증기준금액을 200만 원으로 선택하고 자기부담금 20% 조건에 가입하면, 자차 수리 시 손해액의 20%를 부담하되 최저 20만 원에서 최고 50만 원 범위로 자기부담금이 결정됩니다. 예를 들어 수리비가 60만 원이면 20%인 12만 원이 아니라 최저 한도 20만 원을 내야 하고, 수리비가 400만 원이면 20%인 80만 원 대신 최고 한도 50만 원만 부담합니다. 다만 사고 처리 총액(대물+자차)이 200만 원 이하라 할인할증등급이 내려가지 않더라도, 사고건수별 특성요율과 무사고 할인 배제로 갱신 시 보험료가 오를 수 있습니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3>무쏘 EV 운전자 범위를 당일 급하게 변경하면 바로 보상 효력이 생기나요?</h3>
+            <p>아니요, 일반적인 담보·운전자 범위·특약 중도 변경 및 기존 임시운전자(단기운전자확대) 특약은 신청 다음 날 00시부터 보장 효력이 발생하므로 당일 운전 중 사고는 보상받지 못할 수 있습니다. 다만 일부 손해보험사가 운영하는 차량 사진 촬영 기반 실시간 임시운전자 특약이나 타인 차량 운전자가 직접 가입하는 원데이자동차보험(화물차 가입 제한 여부 별도 확인 필요)은 보험료 결제 즉시 효력이 개시되므로 가입 전 약관상 효력 발생 시각과 차종 제한을 반드시 확인해야 합니다.</p>
+          </div>
+        </section>
+      </article>
     </main>
-  </body>
+
+    <footer>
+      <p>
+        <strong>정보 안내 및 면책 고지:</strong> 본 문서는 <time datetime="2026-12-25" data-auto-date="latest">2026년 12월 25일</time> 기준 확인된 제도·법령·표준약관 구조를 바탕으로 2027년도 자동차보험 가입 및 갱신 참고용으로 작성된 일반 정보 콘텐츠입니다. 특정 보험사·상품의 가입 권유나 손해사정·법률 자문을 제공하지 않으며, 실제 보험료와 특약 적용 여부는 개인별 운전경력·사고이력·차량등록증상 차종·보험사 인수지침에 따라 달라질 수 있습니다.
+      </p>
+      <p>
+        <strong>공식 참고 기관·법령 및 조회처 (텍스트 출처):</strong> 국토교통부 자동차손해배상 보장법 및 동법 시행령, 금융감독원 자동차보험 표준약관 및 청년층 자동차보험 가입절차 개선 안내, 기후에너지환경부 전기자동차 화재안심보험 보조금 업무처리지침, 보험개발원 자동차보험 차량기준가액표 및 차량모델등급 제도, 손해보험협회 보험다모아, KG모빌리티 무쏘 EV 공식 제원·가격 고시.
+      </p>
+    </footer>
+  </div>
+</body>
 </html>
